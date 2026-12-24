@@ -1,2 +1,3 @@
+# 개발 서버에서도 Tailwind를 처리합니다
 [serve.static]
 plugins = ["bun-plugin-tailwind"]

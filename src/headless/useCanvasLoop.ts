@@ -9,11 +9,13 @@ export function useCanvasLoop(
   active: boolean,
   draw: (time: number, dt: number) => void,
 ) {
+  // draw 함수가 바뀌어도 루프를 다시 만들지 않도록 ref에 보관
   const drawRef = useRef(draw);
   drawRef.current = draw;
 
   useEffect(() => {
     const el = canvas.current!;
+    // 캔버스 크기가 바뀌면 실제 픽셀 수를 다시 맞춥니다
     const ro = new ResizeObserver(() => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(el.clientWidth * dpr);
@@ -29,6 +31,7 @@ export function useCanvasLoop(
 
   useEffect(() => {
     if (!active) return;
+    // requestAnimationFrame으로 화면 주사율에 맞춰 반복
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {

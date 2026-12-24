@@ -1,0 +1,47 @@
+{
+  "canvas": {
+    "kicker": "Canvas 2D",
+    "title": "많이 그려도 부드럽게.",
+    "description": "마우스나 손가락으로 입자를 밀어 보세요. TypedArray와 단일 draw 상태를 사용하고, 화면 밖에서는 루프를 멈춥니다. 수치는 지금 이 기기에서 측정한 값입니다.",
+    "countLabel": "입자 수",
+    "countUnit": "개",
+    "measuring": "측정 중",
+    "readout": "{fps} FPS · 프레임당 {ms}ms"
+  },
+  "three": {
+    "kicker": "WebGL 3D",
+    "title": "3D를 라이브러리 없이.",
+    "description": "셰이더를 직접 작성해 점 [{count}]개의 변형을 GPU에서 계산합니다. 드래그해서 돌리고 형태를 바꿔 보세요.",
+    "shapes": [
+      "구",
+      "도넛",
+      "큐브",
+      "나선",
+      "물결"
+    ],
+    "unsupported": "이 브라우저에서는 WebGL을 사용할 수 없습니다."
+  },
+  "service": {
+    "kicker": "Service UI",
+    "title": "서비스 화면은 빠르고 솔직하게.",
+    "description": "가짜 데이터 [{count}]건을 TanStack Virtual로 보이는 줄만 그립니다. 검색, 필터, 정렬을 사용해 보세요.",
+    "searchPlaceholder": "이름 또는 #번호 검색",
+    "slowFirst": "느린 순",
+    "result": "결과 [{count}]건 · DOM에는 {dom}줄만 있습니다",
+    "empty": "조건에 맞는 항목이 없습니다.",
+    "status": {
+      "ok": "정상",
+      "slow": "지연",
+      "check": "점검"
+    },
+    "names": [
+      "결제",
+      "로그인",
+      "검색",
+      "알림",
+      "랭킹",
+      "이벤트"
+    ],
+    "nameSuffix": "API"
+  }
+}

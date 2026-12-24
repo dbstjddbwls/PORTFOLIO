@@ -11,6 +11,7 @@ export function useChat(respond: (question: string) => string, greeting: string)
 
   useEffect(() => () => clearInterval(timer.current), []);
 
+  // 질문을 추가하고, 답을 2글자씩 늘려 타이핑처럼 보여줍니다
   function send(question: string) {
     const q = question.trim();
     if (!q || busy) return;

@@ -9,6 +9,7 @@ export function Dialog({ onClose, children, className, label }: {
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
+  // 열릴 때 showModal, 사라질 때 close
   useEffect(() => {
     const dialog = ref.current!;
     if (!dialog.open) dialog.showModal();
@@ -25,6 +26,7 @@ export function Dialog({ onClose, children, className, label }: {
       ref={ref}
       aria-label={label}
       className={className}
+      // Esc 키나 바깥(배경) 클릭으로 닫기
       onCancel={(e) => {
         e.preventDefault();
         onClose();

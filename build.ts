@@ -1,8 +1,12 @@
+// 배포용 빌드: src/ → dist/
 import { cp, rm } from 'node:fs/promises';
 import tailwind from 'bun-plugin-tailwind';
+import site from './src/content/site.json';
 
+// 이전 결과 삭제
 await rm('dist', { recursive: true, force: true });
 
+// 번들·압축 (Tailwind 포함)
 const result = await Bun.build({
   entrypoints: ['src/index.html'],
   outdir: 'dist',
@@ -17,5 +21,14 @@ if (!result.success) {
   console.error(result.logs);
   process.exit(1);
 }
+// 폰트·아이콘 복사
 await cp('public', 'dist', { recursive: true });
+
+// site.json의 제목·설명을 HTML에 넣습니다
+const html = await new HTMLRewriter()
+  .on('title', { element: (el) => void el.setInnerContent(site.meta.title) })
+  .on('meta[name="description"]', { element: (el) => void el.setAttribute('content', site.meta.description) })
+  .transform(new Response(Bun.file('dist/index.html')))
+  .text();
+await Bun.write('dist/index.html', html);
 for (const out of result.outputs) console.log(`${(out.size / 1024).toFixed(1).padStart(8)} KB  ${out.path}`);

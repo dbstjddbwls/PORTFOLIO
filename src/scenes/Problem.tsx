@@ -1,28 +1,24 @@
-import { PROBLEM } from '../data/profile';
+// 문제 해결 사례: 스크롤하면 문제 → 원인 → 해결 → 결과가 차례로 강조됩니다
+import problem from '../content/problem.json';
 import { useScene, useSceneStep } from '../headless/stage';
 import { Container, Heading } from '../ui';
 
-const METRICS = [
-  { name: '해외 초기 로딩', before: '3~5초', after: '1초 이내', ratio: 0.22 },
-  { name: '월 호스팅 비용', before: '$200', after: '$10', ratio: 0.05 },
-  { name: '월 에러 모니터링 비용', before: '$100', after: '$20 이내', ratio: 0.2 },
-];
-
 export function Problem() {
   const scene = useScene();
-  const step = useSceneStep(PROBLEM.length);
+  // 스크롤 진행도를 4단계 번호로 바꿉니다
+  const step = useSceneStep(problem.steps.length);
 
   return (
     <Container>
-      <Heading kicker="Problem Solving" title="느려진 원인을 지표로 찾았습니다." />
+      <Heading kicker={problem.kicker} title={problem.title} />
       <div className="grid gap-8 md:grid-cols-2">
         <ol className="space-y-2">
-          {PROBLEM.map((p, i) => (
+          {problem.steps.map((p, i) => (
             <li key={p.label}>
               <button
                 type="button"
                 aria-current={i === step ? 'step' : undefined}
-                onClick={() => scene.goTo((i + 0.5) / PROBLEM.length)}
+                onClick={() => scene.goTo((i + 0.5) / problem.steps.length)}
                 className={`w-full rounded-2xl border p-4 text-left transition-all duration-300 ${i === step ? 'border-lime bg-panel' : 'border-line opacity-55'}`}
               >
                 <b className="text-sm text-lime">{p.label}</b>
@@ -31,8 +27,9 @@ export function Problem() {
             </li>
           ))}
         </ol>
+        {/* 지표 막대: "해결" 단계(2)부터 개선된 값으로 줄어듭니다 */}
         <dl className="space-y-6 self-center">
-          {METRICS.map((m) => {
+          {problem.metrics.map((m) => {
             const solved = step >= 2;
             return (
               <div key={m.name}>

@@ -15,8 +15,10 @@ import {
   type ReactNode,
 } from 'react';
 
+// progress: 장면 안 스크롤(0~1), enter: 화면에 들어온 정도(0~1), visible: 보이는지
 export type SceneState = { progress: number; enter: number; visible: boolean };
 
+// 장면 하나의 정보. start: 시작 스크롤 위치, hold: 멈춰 있는 길이, overflow: 화면보다 넘친 높이
 type Scene = {
   id: string;
   dwell: number;
@@ -29,6 +31,7 @@ type Scene = {
   listeners: Set<(s: SceneState) => void>;
 };
 
+// 모든 장면의 위치를 관리하는 본체 (React 바깥의 일반 객체)
 function createStage() {
   const scenes: Scene[] = [];
   let track: HTMLElement | null = null;
@@ -42,6 +45,7 @@ function createStage() {
 
   const vh = () => viewport?.clientHeight || window.innerHeight;
 
+  // 장면마다 스크롤 길이를 재고, 전체 길이만큼 빈 요소(spacer)를 늘립니다
   function measure() {
     const h = vh();
     let cursor = 0;
@@ -55,6 +59,7 @@ function createStage() {
     needsMeasure = false;
   }
 
+  // 스크롤할 때마다: 화면을 Y축으로 옮기고 각 장면의 진행도를 갱신
   function update() {
     frame = 0;
     if (needsMeasure) measure();
@@ -68,6 +73,7 @@ function createStage() {
     }
     if (track) track.style.transform = flow ? '' : `translate3d(0, ${-offset}px, 0)`;
 
+    // 장면별 상태 계산. 값이 바뀐 장면에만 알립니다
     let next = active;
     for (let i = 0; i < scenes.length; i++) {
       const s = scenes[i]!;
@@ -92,6 +98,7 @@ function createStage() {
     }
   }
 
+  // 한 프레임에 한 번만 update 실행
   const request = () => {
     frame ||= requestAnimationFrame(update);
   };
@@ -115,6 +122,7 @@ function createStage() {
       activeSubs.add(fn);
       return () => void activeSubs.delete(fn);
     },
+    // 장면 등록. 내용 높이가 바뀌면 다시 잽니다
     register(scene: Pick<Scene, 'id' | 'dwell' | 'el' | 'content' | 'listeners'>) {
       const full: Scene = { ...scene, start: 0, hold: 0, overflow: 0, state: { progress: -1, enter: 0, visible: false } };
       scenes.push(full);
@@ -131,6 +139,7 @@ function createStage() {
         },
       };
     },
+    // 스크롤·크기 변화 감지를 시작하고, 끝낼 때 쓰는 정리 함수를 돌려줍니다
     mount(els: { viewport: HTMLElement; track: HTMLElement; spacer: HTMLElement }, isFlow: boolean) {
       ({ viewport, track, spacer } = els);
       flow = isFlow;
@@ -160,6 +169,7 @@ type SceneHandle = { subscribe(fn: (s: SceneState) => void): () => void; goTo(pr
 const StageContext = createContext<Stage | null>(null);
 const SceneContext = createContext<SceneHandle | null>(null);
 
+// 아래부터 컴포넌트에서 쓰는 훅과 컴포넌트
 export function useStage() {
   const stage = useContext(StageContext);
   if (!stage) throw new Error('StageProvider가 필요합니다');
@@ -171,6 +181,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
   return <StageContext value={stage}>{children}</StageContext>;
 }
 
+// 운영체제의 "동작 줄이기" 설정
 export function useReducedMotion() {
   return useSyncExternalStore(
     (fn) => {
@@ -182,6 +193,7 @@ export function useReducedMotion() {
   );
 }
 
+// 고정된 화면(viewport) 안에서 장면 묶음(track)이 위아래로 움직입니다
 export function StageViewport({ children }: { children: ReactNode }) {
   const stage = useStage();
   const flow = useReducedMotion();
@@ -244,6 +256,7 @@ export function Scene({ id, dwell = 0.4, className = '', contentClassName = '', 
   );
 }
 
+// 지금 속한 장면의 구독·이동 기능
 export function useScene() {
   const scene = useContext(SceneContext);
   if (!scene) throw new Error('Scene 안에서만 쓸 수 있습니다');
@@ -261,6 +274,7 @@ export function useSceneStep(steps: number) {
   return step;
 }
 
+// 장면이 화면에 보이는지
 export function useSceneVisible() {
   const scene = useScene();
   const [visible, setVisible] = useState(false);
@@ -268,6 +282,7 @@ export function useSceneVisible() {
   return visible;
 }
 
+// 지금 화면의 중심이 되는 장면 id (메뉴 표시용)
 export function useActiveScene() {
   const stage = useStage();
   return useSyncExternalStore(stage.subscribeActive, stage.getActive);

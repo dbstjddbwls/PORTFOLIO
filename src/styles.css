@@ -1,5 +1,7 @@
+/* 전역 스타일 */
 @import 'tailwindcss';
 
+/* 색상·폰트. 여기 색을 바꾸면 bg-lime, text-mute 같은 클래스에 모두 반영됩니다 */
 @theme {
   --color-ink: #050505;
   --color-panel: #0e100d;
@@ -10,6 +12,7 @@
   --font-sans: 'Noto Sans KR', system-ui, sans-serif;
 }
 
+/* 기본 태그 스타일 */
 @layer base {
   html {
     background: var(--color-ink);

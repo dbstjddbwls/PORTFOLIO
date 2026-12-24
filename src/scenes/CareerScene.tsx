@@ -1,16 +1,21 @@
-import { CAREERS } from '../data/profile';
+// 경력 장면: 스크롤하면 왼쪽 목록과 오른쪽 상세가 한 항목씩 넘어갑니다
+import career from '../content/career.json';
 import { useScene, useSceneStep } from '../headless/stage';
 import { Container, Heading } from '../ui';
+
+// 회사별로 묶인 JSON을 항목 하나짜리 목록으로 펼칩니다
+const CAREERS = career.companies.flatMap(({ company, period, projects }) => projects.map((p) => ({ company, period, ...p })));
 
 export function CareerScene() {
   const scene = useScene();
   const step = useSceneStep(CAREERS.length);
   const current = CAREERS[step]!;
+  // 목록을 누르면 해당 항목의 스크롤 위치로 이동
   const go = (i: number) => scene.goTo((i + 0.5) / CAREERS.length);
 
   return (
     <Container>
-      <Heading kicker="Career" title="이렇게 일해 왔습니다." />
+      <Heading kicker={career.kicker} title={career.title} />
       <div className="grid gap-6 md:grid-cols-[18rem_1fr]">
         <ol className="flex flex-wrap gap-1.5 md:block md:border-l md:border-line">
           {CAREERS.map((c, i) => (
@@ -30,6 +35,7 @@ export function CareerScene() {
             </li>
           ))}
         </ol>
+        {/* key가 바뀌면 새로 그려지며 등장 효과가 다시 실행됩니다 */}
         <article key={step} className="min-h-80 rounded-2xl border border-line bg-panel p-6 md:p-8 starting:translate-y-4 starting:opacity-0 motion-safe:transition-all motion-safe:duration-500">
           <p className="text-xs font-bold text-mute">
             {current.company} · {current.period}

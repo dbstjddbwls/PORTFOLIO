@@ -1,3 +1,4 @@
+// 주소(URL) 정의: "/" 는 본 화면, "/work/:id" 는 그 위에 뜨는 팝업
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { App } from './App';
 import { WorkDialog } from './WorkDialog';
@@ -9,6 +10,7 @@ const work = createRoute({ getParentRoute: () => root, path: '/work/$id', compon
 
 export const router = createRouter({ routeTree: root.addChildren([index, work]) });
 
+// Link의 to="..." 주소를 타입으로 검사하기 위한 등록
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;

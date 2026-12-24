@@ -1,17 +1,24 @@
+// 여러 장면에서 같이 쓰는 작은 UI 조각
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import { Rich } from './text';
 
+// 가운데 정렬 + 좌우 여백
 export const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
   <div className={`mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 ${className}`}>{children}</div>
 );
 
-export const Heading = ({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) => (
+// 장면 제목: 작은 영문 라벨 + 큰 제목 + 설명
+export const Heading = ({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) => (
   <header className="reveal mb-8 md:mb-10">
     <p className="mb-2 text-xs font-bold tracking-[0.3em] text-lime uppercase">{kicker}</p>
-    <h2 className="text-3xl leading-tight font-extrabold md:text-5xl">{title}</h2>
+    <h2 className="text-3xl leading-tight font-extrabold md:text-5xl">
+      <Rich text={title} />
+    </h2>
     {children && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute md:text-base">{children}</p>}
   </header>
 );
 
+// 알약 모양 버튼. active면 연두색으로 채워집니다
 export const Chip = ({ active, className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }) => (
   <button
     type="button"
@@ -23,6 +30,7 @@ export const Chip = ({ active, className = '', ...props }: ButtonHTMLAttributes<
   />
 );
 
+// 버튼처럼 보이는 링크. http로 시작하면 새 탭으로 엽니다
 export const LinkButton = ({ primary, className = '', ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { primary?: boolean }) => (
   <a
     target={props.href?.startsWith('http') ? '_blank' : undefined}

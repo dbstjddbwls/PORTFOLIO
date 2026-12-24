@@ -1,3 +1,4 @@
+// 로컬 서버 (배포에는 쓰지 않습니다)
 import index from './src/index.html';
 
 // `bun run dev`: HMR 개발 서버 / `bun run preview`: dist/ 정적 결과 확인
@@ -14,6 +15,7 @@ const server = Bun.serve({
         '/favicon.svg': () => file('public/favicon.svg'),
         '/*': index,
       },
+  // routes에 없는 주소: dist 파일이 있으면 주고, 없으면 index.html(CSR)
   async fetch(req) {
     const path = new URL(req.url).pathname;
     const asset = Bun.file(`dist${path}`);
@@ -22,6 +24,7 @@ const server = Bun.serve({
   },
 });
 
+// public 폴더의 파일 하나를 응답
 async function file(path: string) {
   const f = Bun.file(path);
   return !path.includes('..') && (await f.exists()) ? new Response(f) : new Response(null, { status: 404 });
