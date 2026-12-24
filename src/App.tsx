@@ -9,20 +9,20 @@ import { ChatLab } from './scenes/ChatLab';
 import { Contact } from './scenes/Contact';
 import { Hero } from './scenes/Hero';
 import { Problem } from './scenes/Problem';
-import { ServiceLab } from './scenes/ServiceLab';
+import { Skills } from './scenes/Skills';
 import { ThreeLab } from './scenes/ThreeLab';
 import { VHub } from './scenes/VHub';
 
 // 장면 순서와 스크롤 길이. 메뉴에 보이는 이름은 content/site.json의 sceneLabels
 const SCENES = [
-  { id: 'home', dwell: 2.2, el: Hero },
-  { id: 'about', dwell: 0.6, el: About },
+  { id: 'home', dwell: 1.1, el: Hero },
+  { id: 'about', dwell: 0.4, el: About },
+  { id: 'skills', dwell: 0.4, el: Skills },
   { id: 'canvas', dwell: 0.4, el: CanvasLab },
   { id: 'three', dwell: 0.4, el: ThreeLab },
-  { id: 'service', dwell: 0.4, el: ServiceLab },
   { id: 'chat', dwell: 0.4, el: ChatLab },
   { id: 'problem', dwell: 2, el: Problem },
-  { id: 'career', dwell: 3.5, el: CareerScene },
+  { id: 'career', dwell: 0.4, el: CareerScene },
   { id: 'vhub', dwell: 0.5, el: VHub },
   { id: 'contact', dwell: 0, el: Contact },
 ] as const;

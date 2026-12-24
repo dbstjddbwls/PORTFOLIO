@@ -12,10 +12,15 @@ document.title = site.meta.title;
 
 // #root에 React를 연결. 개발 중 새로고침(HMR) 때는 기존 root를 다시 씁니다
 const container = document.getElementById('root')!;
-const root = (import.meta.hot?.data.root as ReturnType<typeof createRoot>) ?? createRoot(container);
-if (import.meta.hot) import.meta.hot.data.root = root;
-root.render(
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (import.meta.hot) {
+  // Bun은 import.meta.hot.data를 ?. 없이 직접 써야 합니다
+  (import.meta.hot.data.root ??= createRoot(container)).render(app);
+} else {
+  createRoot(container).render(app); // 배포 빌드
+}

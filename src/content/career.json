@@ -1,10 +1,10 @@
 {
   "kicker": "Career",
+  "listLabel": "경력 항목",
   "title": "이렇게 일해 왔습니다.",
   "companies": [
     {
       "company": "주식회사 위즈페이스",
-      "period": "2022.08 – 2026.11",
       "projects": [
         {
           "title": "AI 배포 자동화·코드 리뷰",
@@ -80,7 +80,6 @@
     },
     {
       "company": "(주)비스톤스",
-      "period": "2020.06 – 2022.03",
       "projects": [
         {
           "title": "삼성전자 웹 제작·운영",

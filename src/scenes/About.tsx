@@ -1,4 +1,4 @@
-// 소개 장면: 업무 방식 카드 3장 + 스크롤에 따라 흐르는 기술 목록
+// 소개 장면: 제목과 업무 방식 카드 3장
 import about from '../content/about.json';
 import { Container, Heading } from '../ui';
 
@@ -17,16 +17,6 @@ export function About() {
           </li>
         ))}
       </ol>
-      {/* 목록을 두 번 이어 붙이고, 스크롤 진행도 --p만큼 왼쪽으로 밉니다 */}
-      <div className="reveal mt-8 overflow-hidden" style={{ '--d': 0.5 } as React.CSSProperties}>
-        <ul className="flex w-max gap-2" style={{ transform: 'translate3d(calc(var(--p, 0) * -20%), 0, 0)' }}>
-          {[...about.skills, ...about.skills].map((s, i) => (
-            <li key={i} aria-hidden={i >= about.skills.length} className="rounded-full border border-line px-4 py-2 text-xs font-bold whitespace-nowrap">
-              {s}
-            </li>
-          ))}
-        </ul>
-      </div>
     </Container>
   );
 }

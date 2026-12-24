@@ -1,41 +1,9 @@
 {
   "kicker": "Running Service · V-Hub",
   "title": "지금 직접 *운영*하고 있습니다.",
-  "description": "V-Hub는 버튜버 위키형 DB 서비스입니다. Next.js 16, TypeScript, Cloudflare Workers, D1, Hono로 프론트엔드부터 API, DB, 어드민, 인프라까지 혼자 만들고 있습니다.",
-  "features": [
-    {
-      "name": "버튜버DB",
-      "body": "이름·별명 부분 일치 검색과 소속·언어·콘텐츠 필터를 제공합니다."
-    },
-    {
-      "name": "나작버 라이브",
-      "body": "치지직의 작은 버튜버 방송을 10분 주기로 모아 보여줍니다."
-    },
-    {
-      "name": "나작버 리스트",
-      "body": "방송 기록으로 평균 시청자를 계산해 대상 목록을 만듭니다."
-    },
-    {
-      "name": "프로필 카드",
-      "body": "Canvas에 직접 그려 1200×675 PNG를 만듭니다."
-    },
-    {
-      "name": "기념일",
-      "body": "버튜버의 기념일을 모아 보여줍니다."
-    },
-    {
-      "name": "어드민",
-      "body": "요청 승인, 차단, 감사 로그를 별도 Worker에서 관리합니다."
-    }
-  ],
-  "flow": [
-    "브라우저",
-    "Workers 정적 자산 (Next.js)",
-    "Workers API (Hono)",
-    "D1 · R2",
-    "치지직 · YouTube · Claude"
-  ],
-  "more": "자세히 보기",
+  "description": "V-Hub는 최근 트렌드 시장인 여러 국내 버츄얼 유튜버들을 모은 위키형 DB 서비스입니다.\nNext.js 16, TypeScript, Cloudflare Workers, D1, Hono로 프론트엔드부터 API, DB, 어드민, 인프라까지 혼자 운영하고 있습니다.",
+  "techTitle": "사용하는 기술",
+  "techHint": "누르면 자세히 볼 수 있습니다",
   "visit": "v-hub.co.kr 방문하기",
   "dialog": {
     "close": "닫기",

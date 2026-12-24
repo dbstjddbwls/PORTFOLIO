@@ -58,7 +58,7 @@ export function ThreeLab() {
   return (
     <Container>
       <Heading kicker={text.kicker} title={text.title}>
-        {fill(text.description, { count: COUNT.toLocaleString() })}
+        {text.description}
       </Heading>
       <div className="reveal relative overflow-hidden rounded-2xl border border-line bg-[#080a07]" style={{ '--d': 0.2 } as React.CSSProperties}>
         <canvas

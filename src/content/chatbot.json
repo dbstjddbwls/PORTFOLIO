@@ -1,7 +1,7 @@
 {
   "kicker": "AI Chatbot",
-  "title": "정해진 데이터\n안에서만 답합니다.",
-  "description": "V-Hub에서 만든 \"내부 데이터만으로 답하는 챗봇\"의 화면 흐름을 옮긴 데모입니다. 이 데모는 외부 AI를 호출하지 않고, 브라우저에서 이력서 데이터를 키워드로 찾아 답합니다.",
+  "title": "*내부 데이터*로 답하는\nAI 비서를 만들었습니다.",
+  "description": "답변 범위를 내부 DB로 제한한 챗봇과 AI 비서를 만듭니다. \n로컬 LLM을 쓴 폐쇄형 챗봇은 API 요금 없이, 외부 AI API를 쓴 비서는 호출 한도를 걸어 최소한의 요금으로 사용자를 돕도록 구성했습니다.\n 데모는 AI 호출 없이 키워드로 답합니다.",
   "greeting": "안녕하세요. 저에 대해 궁금한 점을 물어봐 주세요.",
   "placeholder": "질문을 입력해 주세요",
   "send": "보내기",
@@ -16,6 +16,8 @@
     {
       "keywords": [
         "소개",
+        "어떤 개발자",
+        "어떤 사람",
         "누구",
         "자기",
         "이름"
@@ -31,7 +33,7 @@
         "next",
         "typescript"
       ],
-      "answer": "주로 사용하는 기술은 React, Next.js, TypeScript, JavaScript, Tailwind CSS, CSS, Zustand, Node.js, Cloudflare, AWS, Amplitude, SEO, Git, Claude Code입니다."
+      "answer": "프론트엔드는 React, Next.js, TypeScript, Tailwind CSS, Zustand를, 백엔드는 Node.js, Hono, D1·R2, Cloudflare Workers를 사용합니다. SEO, Amplitude, Sentry, Datadog으로 서비스를 분석하고, Git, Cloudflare, AWS로 운영합니다. 코드·디자인 리뷰에는 AI 자동화를 적용했습니다."
     },
     {
       "keywords": [
@@ -41,7 +43,7 @@
         "비스톤",
         "삼성"
       ],
-      "answer": "위즈페이스(2022.08 – 2026.11)와 비스톤스(2020.06 – 2022.03)에서 일했습니다. 주요 업무는 AI 배포 자동화·코드 리뷰, 디자인 시스템·AI 디자인 리뷰, 테스트 환경·Storybook, 파트너사 임베드 서비스, 삼성전자 웹 제작 등입니다."
+      "answer": "위즈페이스와 비스톤스에서 일했습니다. 주요 업무는 AI 배포 자동화·코드 리뷰, 디자인 시스템·AI 디자인 리뷰, 테스트 환경·Storybook, 파트너사 임베드 서비스, 삼성전자 웹 제작 등입니다."
     },
     {
       "keywords": [
@@ -74,7 +76,7 @@
         "claude",
         "gemini"
       ],
-      "answer": "Claude Code와 Gemini로 PR 생성·코드 리뷰를 자동화했고, Figma MCP 기반 AI 디자인 리뷰를 구축했습니다. V-Hub에서는 내부 데이터만 답하는 AI 비서를 준비하고 있습니다."
+      "answer": "Claude Code와 Gemini로 PR 생성·코드 리뷰를 자동화했고, Figma MCP 기반 AI 디자인 리뷰를 구축했습니다. V-Hub에서는 내부 데이터만 답하는 AI 비서를 만들었고, 로컬 LLM을 사용한 폐쇄형 챗봇도 만들어 봤습니다."
     },
     {
       "keywords": [
@@ -86,7 +88,7 @@
         "운영",
         "사이드"
       ],
-      "answer": "V-Hub(v-hub.co.kr)는 직접 운영하는 버튜버 위키형 DB 서비스입니다. 프론트엔드, API, DB, 어드민, 인프라를 혼자 만들고 있습니다."
+      "answer": "V-Hub(v-hub.co.kr)는 직접 운영하는 버튜버 위키형 DB 서비스입니다. 프론트엔드, API, DB, 어드민, 인프라를 혼자 운영하고 있습니다."
     },
     {
       "keywords": [
@@ -108,7 +110,7 @@
         "github",
         "깃"
       ],
-      "answer": "현재 구직 중입니다. {email} 또는 {github} 로 연락해 주시면 됩니다."
+      "answer": "현재 구직 중입니다. {email} 로 연락해 주시면 됩니다."
     }
   ]
 }

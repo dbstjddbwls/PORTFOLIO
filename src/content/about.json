@@ -1,6 +1,6 @@
 {
   "kicker": "About",
-  "title": "쓰는 *이유*부터 확인합니다.",
+  "title": "*사용자*의 입장에서 개발합니다.",
   "description": "Next.js·TypeScript 기반 서비스 개발과 AI 자동화 경험이 있는 4년 차 프론트엔드 개발자입니다. 글로벌 협업, 인프라 최적화, 사용자 경험 개선, SEO에 강점이 있습니다.",
   "principles": [
     {
@@ -15,21 +15,5 @@
       "title": "성능과 운영",
       "body": "서비스에 맞는 기술을 고르고 성능·SEO·인프라까지 관리합니다."
     }
-  ],
-  "skills": [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "Tailwind CSS",
-    "CSS",
-    "Zustand",
-    "Node.js",
-    "Cloudflare",
-    "AWS",
-    "Amplitude",
-    "SEO",
-    "Git",
-    "Claude Code"
   ]
 }

@@ -1,4 +1,4 @@
-// 첫 화면: 스크롤에 따라 3D 형태(구 → 라인 차트 → 네트워크)와 제목이 함께 바뀝니다
+// 첫 화면: 스크롤에 따라 3D 형태(구 → 라인 차트 → 네트워크)와 문구가 함께 바뀝니다
 import { useEffect, useRef, useState } from 'react';
 import { createPointCloud, SHAPE } from '../canvas/pointCloud';
 import demos from '../content/demos.json';
@@ -9,14 +9,12 @@ import { useReducedMotion, useScene, useSceneVisible, useStage } from '../headle
 import { Container } from '../ui';
 import { fill, Rich } from '../ui/text';
 
-// 차례로 보여줄 형태. hero.json의 titles와 순서가 같아야 합니다
+// 차례로 보여줄 형태. hero.json의 steps와 순서가 같아야 합니다
 const SHAPES = [SHAPE.sphere, SHAPE.chart, SHAPE.network];
 const TAU = Math.PI * 2;
 
-// x가 a→b로 갈 때 0→1
-const ramp = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
-// 스크롤 진행도(0~1) → 형태 위치(0~2). 두 ramp 밖의 구간에서는 형태가 멈춰 있습니다
-const toPhase = (progress: number) => ramp(progress, 0.1, 0.35) + ramp(progress, 0.6, 0.85);
+// 스크롤 진행도(0~1) → 형태 위치(0~2). 멈추는 구간 없이 스크롤한 만큼 바로 변형됩니다
+const toPhase = (progress: number) => progress * (SHAPES.length - 1);
 
 export function Hero() {
   const stage = useStage();
@@ -28,9 +26,9 @@ export function Hero() {
   const phase = useRef(0); // 매 프레임 읽으므로 ref (리렌더 없음)
   const spin = useRef(0); // 구가 돌아간 각도
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 }); // x·y는 목표, sx·sy는 부드럽게 따라가는 값
-  const [step, setStep] = useState(0); // 지금 보여줄 제목 번호. 바뀔 때만 리렌더
+  const [step, setStep] = useState(0); // 지금 보여줄 문구 번호. 바뀔 때만 리렌더
 
-  // 스크롤 진행도를 받아 형태 위치와 제목 번호를 갱신
+  // 스크롤 진행도를 받아 형태 위치와 문구 번호를 갱신
   useEffect(
     () =>
       scene.subscribe((s) => {
@@ -81,17 +79,21 @@ export function Hero() {
       <canvas ref={canvas} aria-label={fill(site.a11y.heroCanvas, { shape: demos.three.shapes[0]! })} role="img" className="absolute inset-0 size-full" />
       <Container className="relative flex h-full flex-col justify-end min-[901px]:justify-center">
         <p className="mb-5 flex w-fit items-center gap-2 rounded-full border border-line bg-ink/70 px-4 py-2 text-xs font-bold">
-          <span className="size-2 animate-pulse rounded-full bg-lime" />
+          {/* 점(앞)과 파장(뒤). isolate로 파장이 배지 배경 뒤로 숨지 않게 합니다 */}
+          <span className="relative isolate size-2">
+            <span className="absolute inset-0 -z-10 animate-[wave_2s_ease-out_infinite] rounded-full bg-lime" />
+            <span className="block size-full rounded-full bg-lime" />
+          </span>
           {hero.badge}
         </p>
         <h1 className="text-[8vw] leading-[1.2] font-extrabold sm:text-5xl lg:text-[3.25rem] xl:text-[4.25rem]">
           {/* key가 바뀌면 새로 그려지며 아래에서 떠오릅니다 */}
           <span key={step} className="block starting:translate-y-4 starting:opacity-0 motion-safe:transition-all motion-safe:duration-500">
-            <Rich text={hero.titles[step]!} />
+            <Rich text={hero.steps[step]!.title} />
           </span>
         </h1>
-        <p className="mt-6 max-w-xl text-sm leading-relaxed text-mute md:text-base">
-          {hero.description}
+        <p key={step} className="mt-6 max-w-xl text-sm leading-relaxed text-mute starting:translate-y-4 starting:opacity-0 motion-safe:transition-all motion-safe:duration-500 md:text-base">
+          <Rich text={hero.steps[step]!.description} />
         </p>
         <button
           type="button"

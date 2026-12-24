@@ -44,3 +44,16 @@
   opacity: clamp(0, calc((var(--enter, 1) - var(--d, 0)) * 3), 1);
   transform: translate3d(0, calc((1 - clamp(0, calc((var(--enter, 1) - var(--d, 0)) * 3), 1)) * 40px), 0);
 }
+
+/* 첫 화면 배지 점에서 퍼지는 파장. scale은 퍼지는 크기, opacity는 처음 진하기입니다 */
+@keyframes wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}

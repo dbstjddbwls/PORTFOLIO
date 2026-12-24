@@ -14,7 +14,11 @@ export const Heading = ({ kicker, title, children }: { kicker: string; title: st
     <h2 className="text-3xl leading-tight font-extrabold md:text-5xl">
       <Rich text={title} />
     </h2>
-    {children && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute md:text-base">{children}</p>}
+    {children && (
+      <p className="mt-3 max-w-4xl text-sm leading-relaxed text-mute md:text-base">
+        {typeof children === 'string' ? <Rich text={children} /> : children}
+      </p>
+    )}
   </header>
 );
 

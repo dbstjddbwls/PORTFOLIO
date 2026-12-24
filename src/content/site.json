@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "김윤성 — 프론트엔드 개발자",
-    "description": "프론트엔드 개발자 김윤성의 포트폴리오입니다. Canvas, 3D, 서비스 구현, AI 챗봇을 직접 만지며 확인하실 수 있습니다."
+    "description": "프론트엔드 개발자 김윤성의 포트폴리오입니다. Canvas, 3D, AI 챗봇을 직접 만지며 확인하실 수 있습니다."
   },
   "profile": {
     "name": "김윤성",
@@ -31,9 +31,9 @@
   "sceneLabels": {
     "home": "처음",
     "about": "소개",
+    "skills": "기술",
     "canvas": "Canvas",
     "three": "3D",
-    "service": "서비스",
     "chat": "AI 챗봇",
     "problem": "문제 해결",
     "career": "경력",
@@ -44,12 +44,8 @@
     "mainMenu": "주요 메뉴",
     "sceneNav": "장면 이동",
     "heroCanvas": "{shape}에서 변형되는 3D 점구름",
-    "particleCanvas": "포인터에 반응하는 입자 캔버스",
     "chatLog": "대화 내용",
     "chatInput": "질문",
-    "serviceSearch": "서비스 검색",
-    "serviceList": "서비스 목록",
-    "threeCanvas": "3D 점구름: {shape}",
-    "requestFlow": "요청 흐름"
+    "threeCanvas": "3D 점구름: {shape}"
   }
 }
