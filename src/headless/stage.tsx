@@ -164,7 +164,7 @@ function createStage() {
 }
 
 type Stage = ReturnType<typeof createStage>;
-type SceneHandle = { subscribe(fn: (s: SceneState) => void): () => void; goTo(progress: number): void };
+type SceneHandle = { subscribe(fn: (s: SceneState) => void): () => void };
 
 const StageContext = createContext<Stage | null>(null);
 const SceneContext = createContext<SceneHandle | null>(null);
@@ -236,7 +236,6 @@ export function Scene({ id, dwell = 0.4, className = '', contentClassName = '', 
       if (current && current.progress >= 0) fn(current);
       return () => void listeners.delete(fn);
     },
-    goTo: (progress) => stage.goTo(id, progress),
   }));
 
   useLayoutEffect(() => {
@@ -256,22 +255,11 @@ export function Scene({ id, dwell = 0.4, className = '', contentClassName = '', 
   );
 }
 
-// 지금 속한 장면의 구독·이동 기능
-export function useScene() {
+// 지금 속한 장면의 상태 구독
+function useScene() {
   const scene = useContext(SceneContext);
   if (!scene) throw new Error('Scene 안에서만 쓸 수 있습니다');
   return scene;
-}
-
-/** 진행도를 n단계로 나눈 현재 단계. 단계가 바뀔 때만 리렌더합니다. */
-export function useSceneStep(steps: number) {
-  const scene = useScene();
-  const [step, setStep] = useState(0);
-  useEffect(
-    () => scene.subscribe((s) => setStep(Math.min(steps - 1, Math.floor(s.progress * steps)))),
-    [scene, steps],
-  );
-  return step;
 }
 
 // 장면이 화면에 보이는지

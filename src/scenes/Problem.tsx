@@ -1,12 +1,11 @@
-// 문제 해결 방식: 왼쪽은 일하는 방식 4단계, 오른쪽은 고른 단계의 예시. 스크롤하면 차례로 넘어갑니다
+// 문제 해결 방식: 왼쪽은 일하는 방식 4단계, 오른쪽은 고른 단계의 예시. 왼쪽을 누르면 오른쪽만 바뀝니다
 import problem from '../content/problem.json';
-import { useScene, useSceneStep } from '../headless/stage';
+import { useTabs } from '../headless/useTabs';
 import { Container, Heading } from '../ui';
 
 export function Problem() {
-  const scene = useScene();
-  // 스크롤 진행도를 4단계 번호로 바꿉니다
-  const step = useSceneStep(problem.steps.length);
+  const tabs = useTabs(problem.steps.length);
+  const step = tabs.selected;
   const solved = step >= 2; // "해결" 단계부터 지표 막대가 개선된 값으로 줄어듭니다
 
   return (
@@ -16,13 +15,11 @@ export function Problem() {
       </Heading>
       <div className="grid gap-4 md:grid-cols-2">
         {/* 일하는 방식 */}
-        <ol className="grid gap-2 md:auto-rows-fr">
+        <ol {...tabs.listProps} aria-label={problem.kicker} className="grid gap-2 md:auto-rows-fr">
           {problem.steps.map((p, i) => (
-            <li key={p.label}>
+            <li key={p.label} role="presentation">
               <button
-                type="button"
-                aria-current={i === step ? 'step' : undefined}
-                onClick={() => scene.goTo((i + 0.5) / problem.steps.length)}
+                {...tabs.tabProps(i)}
                 className={`flex h-full w-full flex-col justify-center rounded-2xl border px-4 py-3 text-left transition-all duration-300 ${i === step ? 'border-lime bg-panel' : 'border-line opacity-55'}`}
               >
                 <b className="text-xs text-lime">{String(i + 1).padStart(2, '0')} {p.label}</b>
@@ -32,7 +29,7 @@ export function Problem() {
           ))}
         </ol>
         {/* 그 방식을 적용한 예시 */}
-        <div className="rounded-2xl border border-line bg-panel p-5">
+        <div {...tabs.panelProps} className="rounded-2xl border border-line bg-panel p-5">
           <p className="flex items-center gap-2 text-sm font-bold">
             <span className="rounded-full border border-lime px-3 py-1 text-xs text-lime">{problem.exampleLabel}</span>
             {problem.exampleTitle}

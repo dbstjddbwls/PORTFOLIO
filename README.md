@@ -17,7 +17,7 @@ bun run preview    # 빌드 결과 확인
 | 파일 (`src/content/`) | 내용 |
 |---|---|
 | `site.json` | 페이지 제목·설명, 이름·이메일·링크, 메뉴 이름 |
-| `hero.json` | 첫 화면. `steps` 세 개(제목·설명)는 구 → 라인 차트 → 네트워크 순서로 바뀝니다 |
+| `hero.json` | 첫 화면. `steps` 세 개(제목·설명)는 5초마다 구 → 라인 차트 → 네트워크 순서로 바뀝니다 |
 | `about.json` | 소개, 업무 방식 |
 | `skills.json` | 기술 분야별 기술 목록과 작업. `items`의 `tag`는 V-Hub 작업에만 붙입니다 |
 | `demos.json` | Canvas 2D 예제 5종, 3D 데모 |

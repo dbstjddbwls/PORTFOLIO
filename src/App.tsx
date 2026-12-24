@@ -15,13 +15,13 @@ import { VHub } from './scenes/VHub';
 
 // 장면 순서와 스크롤 길이. 메뉴에 보이는 이름은 content/site.json의 sceneLabels
 const SCENES = [
-  { id: 'home', dwell: 1.1, el: Hero },
+  { id: 'home', dwell: 0.4, el: Hero },
   { id: 'about', dwell: 0.4, el: About },
   { id: 'skills', dwell: 0.4, el: Skills },
   { id: 'canvas', dwell: 0.4, el: CanvasLab },
   { id: 'three', dwell: 0.4, el: ThreeLab },
   { id: 'chat', dwell: 0.4, el: ChatLab },
-  { id: 'problem', dwell: 2, el: Problem },
+  { id: 'problem', dwell: 0.4, el: Problem },
   { id: 'career', dwell: 0.4, el: CareerScene },
   { id: 'vhub', dwell: 0.5, el: VHub },
   { id: 'contact', dwell: 0, el: Contact },

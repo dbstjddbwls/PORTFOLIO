@@ -2,7 +2,7 @@
 import { useEffect, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { useCanvasLoop } from '../../headless/useCanvasLoop';
 
-export const COLORS = { bg: '#080a07', grid: '#171b13', line: '#2b3025', lime: '#a3ff47', fg: '#f3f6ee', mute: '#9aa390', warn: '#fcd34d', info: '#7dd3fc' };
+export const COLORS = { bg: '#080a07', grid: '#171b13', line: '#2b3025', lime: '#a3ff47', fg: '#f3f6ee', mute: '#9aa390', warn: '#fcd34d', info: '#7dd3fc', up: '#ff5a5f', down: '#4d8dff' };
 export const font = (size: number, weight = 500) => `${weight} ${size}px 'Noto Sans KR', sans-serif`;
 // 화면 높이에 맞춰 캔버스 높이를 정합니다
 export const canvasClass = 'block h-[clamp(13rem,calc(100svh-31rem),20rem)] w-full';

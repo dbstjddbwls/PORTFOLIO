@@ -1,42 +1,43 @@
-// 첫 화면: 스크롤에 따라 3D 형태(구 → 라인 차트 → 네트워크)와 문구가 함께 바뀝니다
+// 첫 화면: 5초마다 3D 형태(구 → 라인 차트 → 네트워크)와 문구가 함께 바뀝니다
 import { useEffect, useRef, useState } from 'react';
 import { createPointCloud, SHAPE } from '../canvas/pointCloud';
 import demos from '../content/demos.json';
 import hero from '../content/hero.json';
 import site from '../content/site.json';
 import { useCanvasLoop } from '../headless/useCanvasLoop';
-import { useReducedMotion, useScene, useSceneVisible, useStage } from '../headless/stage';
+import { useReducedMotion, useSceneVisible, useStage } from '../headless/stage';
 import { Container } from '../ui';
 import { fill, Rich } from '../ui/text';
 
 // 차례로 보여줄 형태. hero.json의 steps와 순서가 같아야 합니다
 const SHAPES = [SHAPE.sphere, SHAPE.chart, SHAPE.network];
 const TAU = Math.PI * 2;
-
-// 스크롤 진행도(0~1) → 형태 위치(0~2). 멈추는 구간 없이 스크롤한 만큼 바로 변형됩니다
-const toPhase = (progress: number) => progress * (SHAPES.length - 1);
+const INTERVAL = 5000; // 다음 문구·형태로 넘어가는 간격(ms)
+const MORPH = 1200; // 형태가 변하는 시간(ms)
 
 export function Hero() {
   const stage = useStage();
-  const scene = useScene();
   const visible = useSceneVisible();
   const reduced = useReducedMotion();
   const canvas = useRef<HTMLCanvasElement>(null);
   const cloud = useRef<ReturnType<typeof createPointCloud>>(null);
-  const phase = useRef(0); // 매 프레임 읽으므로 ref (리렌더 없음)
+  const morph = useRef({ from: 0, to: 0, mix: 1 }); // 매 프레임 읽으므로 ref (리렌더 없음)
   const spin = useRef(0); // 구가 돌아간 각도
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 }); // x·y는 목표, sx·sy는 부드럽게 따라가는 값
-  const [step, setStep] = useState(0); // 지금 보여줄 문구 번호. 바뀔 때만 리렌더
+  const [step, setStep] = useState(0); // 지금 보여줄 문구 번호
 
-  // 스크롤 진행도를 받아 형태 위치와 문구 번호를 갱신
-  useEffect(
-    () =>
-      scene.subscribe((s) => {
-        phase.current = reduced ? 0 : toPhase(s.progress);
-        setStep(Math.round(phase.current));
-      }),
-    [scene, reduced],
-  );
+  // 첫 화면이 보이는 동안 5초마다 다음 순서로 넘어갑니다. 마지막 다음은 처음
+  useEffect(() => {
+    if (!visible || reduced) return;
+    const timer = setTimeout(() => setStep((v) => (v + 1) % SHAPES.length), INTERVAL);
+    return () => clearTimeout(timer);
+  }, [step, visible, reduced]);
+
+  // 순서가 바뀌면 지금 형태에서 새 형태로 변형을 시작합니다
+  useEffect(() => {
+    const { to } = morph.current;
+    if (to !== step) morph.current = { from: to, to: step, mix: 0 };
+  }, [step]);
 
   // 점구름 만들기 / 화면을 벗어나면 정리
   useEffect(() => {
@@ -49,21 +50,23 @@ export function Hero() {
     const p = pointer.current;
     p.sx += (p.x - p.sx) * 0.05;
     p.sy += (p.y - p.sy) * 0.05;
-    const from = Math.min(1, Math.floor(phase.current));
+    const m = morph.current;
+    m.mix = Math.min(1, m.mix + dt / MORPH);
 
     // 구일 때는 계속 돌고, 차트·네트워크에서는 정면을 보며 좌우로만 흔들립니다(모양이 잘 읽히게)
-    const k = Math.min(1, phase.current); // 구에서 멀어진 정도
+    const k = (m.from ? 1 - m.mix : 0) + (m.to ? m.mix : 0); // 구에서 멀어진 정도 (0번이 구)
     spin.current += (dt / 5000) * (1 - k);
     const front = Math.round(spin.current / TAU) * TAU;
     spin.current += (front - spin.current) * Math.min(1, (k * dt) / 300);
     const sway = (Math.sin(time / 2600) * 0.35 - 0.2) * k;
 
     const wide = canvas.current!.clientWidth > 900; // 넓으면 오른쪽, 좁으면 위쪽에 배치
+    const phone = canvas.current!.clientWidth < 600; // 아래 여백(pb-30)만큼 글이 올라오므로 3D를 작게, 더 위에 둡니다
     cloud.current?.draw({
-      from, to: from + 1, mix: phase.current - from, time: time / 1000,
+      from: m.from, to: m.to, mix: m.mix, time: time / 1000,
       rotX: 0.4 - 0.1 * k + p.sy * 0.4, rotY: spin.current + sway + p.sx * 0.6,
-      scale: !wide ? 0.8 : canvas.current!.clientWidth < 1200 ? 0.47 : 0.54, size: 2.2, alpha: wide ? 0.9 : 0.7,
-      shiftX: wide ? 0.54 : 0, shiftY: wide ? 0 : 0.5,
+      scale: phone ? 0.65 : !wide ? 0.8 : canvas.current!.clientWidth < 1200 ? 0.47 : 0.54, size: 2.2, alpha: wide ? 0.9 : 0.7,
+      shiftX: wide ? 0.54 : 0, shiftY: wide ? 0 : phone ? 0.56 : 0.5,
     });
   });
 
@@ -77,7 +80,7 @@ export function Hero() {
       }}
     >
       <canvas ref={canvas} aria-label={fill(site.a11y.heroCanvas, { shape: demos.three.shapes[0]! })} role="img" className="absolute inset-0 size-full" />
-      <Container className="relative flex h-full flex-col justify-end min-[901px]:justify-center">
+      <Container className="relative flex h-full flex-col justify-end max-[600px]:pb-30 min-[901px]:justify-center">
         <p className="mb-5 flex w-fit items-center gap-2 rounded-full border border-line bg-ink/70 px-4 py-2 text-xs font-bold">
           {/* 점(앞)과 파장(뒤). isolate로 파장이 배지 배경 뒤로 숨지 않게 합니다 */}
           <span className="relative isolate size-2">
