@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# 이력서 원본에는 전화번호가 있어 저장소에 올리지 않습니다
+data/
+.env*
+.wrangler/

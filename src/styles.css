@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #050505;
+  --color-panel: #0e100d;
+  --color-line: #23271f;
+  --color-lime: #a3ff47;
+  --color-fg: #f3f6ee;
+  --color-mute: #9aa390;
+  --font-sans: 'Noto Sans KR', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    scrollbar-gutter: stable;
+    scrollbar-color: #2f3529 var(--color-ink);
+    color-scheme: dark;
+  }
+  body {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* 장면 진행도 --p(0~1)를 그대로 쓰는 등장 효과. 리렌더 없이 CSS만 갱신됩니다. */
+@utility reveal {
+  opacity: clamp(0, calc((var(--enter, 1) - var(--d, 0)) * 3), 1);
+  transform: translate3d(0, calc((1 - clamp(0, calc((var(--enter, 1) - var(--d, 0)) * 3), 1)) * 40px), 0);
+}

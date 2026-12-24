@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers 정적 자산 배포용. 모든 주소를 index.html로 돌려 CSR 라우팅이 동작합니다.
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
